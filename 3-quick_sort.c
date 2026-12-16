@@ -10,8 +10,7 @@
 static void swap_ints(int *array, size_t size, int *a, int *b)
 {
 	int tmp;
-
-	if (a == b)
+if (*a == *b)
 		return;
 	tmp = *a;
 	*a = *b;
@@ -39,9 +38,11 @@ static int lomuto_partition(int *array, size_t size, int low, int high)
 		if (array[j] < pivot)
 		{
 			i++;
+        if (i != j)
 			swap_ints(array, size, &array[i], &array[j]);
 		}
 	}
+        if (i + 1 != high)
 	swap_ints(array, size, &array[i + 1], &array[high]);
 	return (i + 1);
 }
